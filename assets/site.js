@@ -20,10 +20,37 @@ const steps = document.querySelectorAll('[data-step]')
 const shots = document.querySelectorAll('[data-shot]')
 const dialog = document.querySelector('dialog')
 const zoom = dialog.querySelector('.zoom')
-steps.forEach(step => step.addEventListener('click', () => {
-  steps.forEach(item => item.setAttribute('aria-pressed', String(item === step)))
-  shots.forEach(shot => { shot.hidden = shot.dataset.shot !== step.dataset.step })
+const tour = document.querySelector('.tour')
+let currentStep = 0
+let tourTimer
+let tourPausedUntil = 0
+function showStep(index) {
+  currentStep = (index + steps.length) % steps.length
+  steps.forEach((item, i) => item.setAttribute('aria-pressed', String(i === currentStep)))
+  shots.forEach(shot => { shot.hidden = shot.dataset.shot !== steps[currentStep].dataset.step })
+}
+// Apresentação automática: avança a cada 4s enquanto a galeria está na tela.
+// Pausa com mouse em cima, foco dentro, ampliação aberta ou movimento reduzido;
+// clique manual segura a apresentação por 15s pra pessoa olhar com calma.
+function scheduleTour() {
+  clearTimeout(tourTimer)
+  tourTimer = setTimeout(() => {
+    const blocked = document.hidden || dialog.open || tour.matches(':hover') || tour.contains(document.activeElement) || matchMedia('(prefers-reduced-motion: reduce)').matches || Date.now() < tourPausedUntil || !tourVisible
+    if (!blocked) showStep(currentStep + 1)
+    scheduleTour()
+  }, 4000)
+}
+let tourVisible = false
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(entries => { tourVisible = entries[0].isIntersecting }, {threshold: 0.25}).observe(tour)
+} else {
+  tourVisible = true
+}
+steps.forEach((step, i) => step.addEventListener('click', () => {
+  tourPausedUntil = Date.now() + 15000
+  showStep(i)
 }))
+scheduleTour()
 steps.forEach((step, i) => step.addEventListener('keydown', event => {
   const targets = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: steps.length - 1}
   if (!Object.hasOwn(targets, event.key)) return
