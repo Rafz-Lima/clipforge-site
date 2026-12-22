@@ -1,33 +1,315 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LimaSlice</title>
-<style>
-body { margin: 0; background: #0b0b0a; color: #f4f1e8; font: 16px/1.6 system-ui, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 48px 16px; }
-h1 { font-size: 28px; margin: 0 0 8px; }
-h2 { font-size: 18px; margin: 28px 0 6px; }
-a { color: #d8f99a; }
-p, li { color: #d9d2c5; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LimaSlice — Cortes de vídeos longos com IA local no Windows</title>
+  <meta name="description" content="Crie cortes com IA local na sua placa de vídeo. Revise as legendas no editor do LimaSlice e agende posts no YouTube, TikTok e Instagram. Acesso por convite.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+<script defer src="assets/local.js"></script>
 </head>
 <body>
-<main>
-<h1>LimaSlice</h1>
-<p>LimaSlice é um aplicativo de desktop para Windows, feito para criadores de vídeo. Ele transforma vídeos longos (lives, podcasts e entrevistas) em cortes verticais com legenda e, quando o criador pede, publica esses cortes nas contas dele no YouTube, no TikTok e no Instagram. Também mostra uma agenda do que foi publicado e como cada vídeo está indo.</p>
-<ul>
-<li>Roda no computador do criador: não existe servidor do LimaSlice e nenhum dado é enviado para nós.</li>
-<li>Cada rede é acessada pela API oficial dela (YouTube Data API e YouTube Analytics API; TikTok Login Kit, Content Posting API e Display API; API do Instagram), só com a autorização do dono da conta.</li>
-<li>Nada é publicado sem o criador mandar: ele escolhe o vídeo, o texto, a rede e a hora.</li>
-<li>Acesso por convite: para pedir, escreva para o contato abaixo.</li>
-</ul>
-<p><a href="privacy.html">Política de privacidade</a> · <a href="terms.html">Termos de uso</a></p>
-<p>Contato: <a href="mailto:limalaboficial@gmail.com">limalaboficial@gmail.com</a></p>
-<h2>English</h2>
-<p>LimaSlice is a Windows desktop app for video creators. It turns long videos (live streams, podcasts and interviews) into vertical clips with captions and, when the creator asks, publishes them to the creator's own YouTube, TikTok and Instagram accounts. It also shows a schedule of what was posted and how each video is performing. Everything runs on the creator's computer: there is no LimaSlice server and no data is sent to us. Access is by invitation — contact us at the address above.</p>
-<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+  <symbol id="cut" viewBox="0 0 24 24"><path d="M9 9l11 11M9 15 20 4M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+  <symbol id="caption" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2M6 12h4m4 0h4M6 16h7m4 0h1"/></symbol>
+  <symbol id="frame" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0M7 18q1-3 5-3t5 3"/></symbol>
+  <symbol id="layout" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM14 4v16m0-8h7"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="m10 4 2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2v6m-3-3h6"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M3 11 21 3l-7 18-3-7-8-3Zm8 3L21 3"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><path d="M6 5H4q-1 0-1 2v13h18V7q0-2-2-2H6M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+  <symbol id="stats" viewBox="0 0 24 24"><path d="M4 3v17h17M9 15v-4m5 4V6m5 9V9"/></symbol>
+  <symbol id="pc" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM8 21h8m-4-4v4"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<a class="skip" href="#inicio">Ir para o conteúdo</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/logo.png" width="44" height="44" alt="">Lima<span>Slice</span></a>
+    <button class="menu" aria-label="Menu de navegação" aria-expanded="false" aria-controls="links"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <nav id="links" aria-label="Principal">
+      <a href="#ia">IA local</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn small" href="mailto:limalaboficial@gmail.com?subject=Quero%20testar%20o%20LimaSlice">Pedir acesso <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+  </div>
+</header>
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <div class="kicker os"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h7.4v7.4H0zm8.6 0H16v7.4H8.6zM0 8.6h7.4V16H0zm8.6 0H16V16H8.6z"/></svg> Windows <i></i> Acesso por convite</div>
+        <h1>Vídeo longo vira<br><em>corte pronto<br>com IA local.</em></h1>
+        <p>Use sua placa de vídeo pra transformar lives e podcasts em cortes verticais com legenda. Edite e agende tudo no seu PC, sem precisar pagar por IA na nuvem.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:limalaboficial@gmail.com?subject=Quero%20testar%20o%20LimaSlice">Pedir acesso <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+          <a class="btn ghost" href="#como-funciona">Ver como funciona <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
+        <ul class="social" aria-label="Redes compatíveis">
+          <li><svg viewBox="0 0 26 20" aria-hidden="true"><path fill-rule="evenodd" d="M1 5Q1.3 1.5 5 1Q13 0 21 1Q24.7 1.5 25 5Q26 10 25 15Q24.7 18.5 21 19Q13 20 5 19Q1.3 18.5 1 15Q0 10 1 5M10.5 5.7v8.6L18 10z"/></svg>YouTube</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2h4c.4 3 2 4.8 5 5v4a10 10 0 0 1-5-1.6v6A7 7 0 1 1 10 8.5v4a3 3 0 1 0 3 3z"/></svg>TikTok</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="18" cy="6.2" r="1.35"/></svg>Instagram</li>
+        </ul>
+      </div>
+
+      <div class="demo" role="group" aria-label="Demonstração ilustrativa do corte de um podcast">
+        <div class="wide">
+          <img src="assets/podcast.webp" width="1672" height="941" fetchpriority="high" alt="Duas pessoas conversam ao microfone no vídeo horizontal.">
+          <span class="time">01:24:36</span>
+          <span class="track"></span>
+          <span class="cuts" aria-hidden="true"></span>
+        </div>
+        <svg class="trail" viewBox="0 0 180 90" aria-hidden="true">
+          <path d="M9 86C28 12 139-9 169 53M147 48l23 8 5-24"/>
+        </svg>
+        <div class="phone">
+          <div class="screen">
+            <img src="assets/podcast.webp" width="1672" height="941" alt="O corte vertical enquadra a pessoa que fala e destaca a legenda.">
+            <div class="subtitle" aria-hidden="true">UMA BOA<br><strong>HISTÓRIA</strong></div>
+            <div class="clip-length" aria-hidden="true"><span>00:28</span><i></i>9:16</div>
+          </div>
+        </div>
+        <div class="audio">
+          <button type="button" aria-label="Reproduzir demonstração sem som" title="Reproduzir demonstração sem som">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <div class="wave" aria-hidden="true">
+            <svg preserveAspectRatio="none" viewBox="0 0 400 54"></svg>
+            <span class="selection"><i></i></span>
+            <span class="needle"><svg class="icon" aria-hidden="true"><use href="#cut"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="ia">
+    <div class="wrap engines">
+      <div>
+        <div class="kicker">IA no seu computador</div>
+        <h2>Sua IA, <em>do seu jeito.</em></h2>
+        <p>No modo Econômico, a IA roda 100% no seu PC. Pelo Ollama, você pode usar modelos como Qwen, Llama ou Gemma. Escolha uma versão que caiba na memória da sua placa de vídeo. O Whisper transcreve a fala localmente.</p>
+        <p>Você também pode usar sua conta do Claude Code, Codex ou Antigravity com o respectivo cliente instalado e autenticado. Escolha por etapa. Por exemplo, deixe a seleção no PC e peça ao Claude uma segunda opinião sobre as notas.</p>
+      </div>
+      <div class="routing" role="group" aria-label="Simulação de escolha de IA por etapa">
+        <div class="panel-title"><svg class="icon" aria-hidden="true"><use href="#pc"/></svg> Simule sua estratégia</div>
+        <div class="stages">
+          <label class="stage">
+            <span><b>Seleção inicial</b>Encontra trechos na transcrição.</span>
+            <select aria-label="IA para seleção inicial">
+              <option value="local">Qwen local</option>
+              <option value="local">Llama local</option>
+              <option value="local">Gemma local</option>
+              <option value="cloud">Claude Code</option>
+              <option value="cloud">Codex</option>
+              <option value="cloud">Antigravity</option>
+            </select>
+          </label>
+          <label class="stage">
+            <span><b>Juiz dos cortes</b>Dá notas e escolhe os melhores.</span>
+            <select aria-label="IA para juiz dos cortes">
+              <option value="local">Qwen local</option>
+              <option value="local">Llama local</option>
+              <option value="local">Gemma local</option>
+              <option value="cloud">Claude Code</option>
+              <option value="cloud">Codex</option>
+              <option value="cloud">Antigravity</option>
+            </select>
+          </label>
+          <label class="stage">
+            <span><b>Revisão de legendas</b>Corrige nomes, siglas e pontuação.</span>
+            <select aria-label="IA para revisão de legendas">
+              <option value="local">Qwen local</option>
+              <option value="local">Llama local</option>
+              <option value="local">Gemma local</option>
+              <option value="cloud">Claude Code</option>
+              <option value="cloud">Codex</option>
+              <option value="cloud">Antigravity</option>
+            </select>
+          </label>
+          <label class="stage">
+            <span><b>Textos do post</b>Sugere título, descrição e hashtags.</span>
+            <select aria-label="IA para textos do post">
+              <option value="local">Qwen local</option>
+              <option value="local">Llama local</option>
+              <option value="local">Gemma local</option>
+              <option value="cloud">Claude Code</option>
+              <option value="cloud">Codex</option>
+              <option value="cloud">Antigravity</option>
+            </select>
+          </label>
+        </div>
+        <p role="status">Tudo local nas quatro etapas.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section walkthrough" id="como-funciona">
+    <div class="wrap">
+      <div class="heading">
+        <div class="kicker">Como funciona</div>
+        <h2>Do vídeo aos resultados<span>.</span></h2>
+      </div>
+      <div class="tour">
+        <div class="steps" role="group" aria-label="Etapas do LimaSlice">
+          <button type="button" data-step="projeto" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">01</span>Importar</button>
+          <button type="button" data-step="cortes" aria-pressed="true" aria-controls="tela"><span aria-hidden="true">02</span>Projetos</button>
+          <button type="button" data-step="revisar" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">03</span>Revisar</button>
+          <button type="button" data-step="editor" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">04</span>Editar</button>
+          <button type="button" data-step="postar" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">05</span>Postar</button>
+          <button type="button" data-step="agenda" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">06</span>Agendar</button>
+        </div>
+        <div id="tela" aria-live="polite">
+          <div data-shot="projeto" hidden>
+            <p>Importe um vídeo ou cole um link e escolha o formato dos cortes.</p>
+            <a class="shot" href="assets/projeto.webp">
+              <img width="1440" height="900" loading="lazy" src="assets/projeto.webp" alt="Novo projeto com opções de vídeo, formato e duração dos cortes.">
+              <span>Ampliar <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+          <div data-shot="cortes">
+            <p>Projeto pronto: veja os clipes gerados, compare as notas e escolha os melhores.</p>
+            <a class="shot" href="assets/cortes.webp">
+              <img width="1440" height="900" src="assets/cortes.webp" alt="Cortes do podcast em ordem de nota, com duração e motivo da seleção.">
+              <span>Ampliar <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+          <div data-shot="revisar" hidden>
+            <p>Confira as notas e a análise da cena, e decida se quer postar ou editar.</p>
+            <a class="shot" href="assets/revisar.webp">
+              <img width="1440" height="900" loading="lazy" src="assets/revisar.webp" alt="Revisão do corte com nota 96, seis critérios, análise da cena, prévia no celular com a guia do TikTok e transcrição.">
+              <span>Ampliar <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+          <div data-shot="editor" hidden>
+            <p>Ajuste o que quiser num editor completo, feito do zero pro LimaSlice.</p>
+            <a class="shot" href="assets/editor.webp">
+              <img width="1440" height="900" loading="lazy" src="assets/editor.webp" alt="Editor do LimaSlice com transcrição, prévia vertical do podcast e blocos na linha do tempo.">
+              <span>Ampliar <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+          <div data-shot="postar" hidden>
+            <p>Poste direto pela ferramenta, com título, descrição, hashtags e capa prontos. <a data-cover href="assets/capa.webp" aria-haspopup="dialog">Ver capa</a></p>
+            <a class="shot" href="assets/postar.webp">
+              <img width="1440" height="900" loading="lazy" src="assets/postar.webp" alt="Postagem do Estúdio Aberto com prévia no celular, guia do TikTok, título, descrição e hashtags.">
+              <span>Ampliar <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+          <div data-shot="agenda" hidden>
+            <p>Acompanhe posts, canais e métricas num lugar só, dentro da ferramenta.</p>
+            <a class="shot" href="assets/agenda.webp">
+              <img width="1440" height="900" loading="lazy" src="assets/agenda.webp" alt="Agenda semanal com três canais e o post do Canal Ciência aberto, com visualizações, curtidas e comentários.">
+              <span>Ampliar <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+            </a>
+          </div>
+        </div>
+        <p class="sample">Telas reais do LimaSlice com projeto, contas e métricas de exemplo.</p>
+      </div>
+      <dialog aria-label="Tela ampliada do LimaSlice">
+        <form method="dialog"><button aria-label="Fechar imagem"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></form>
+        <div class="zoom" tabindex="0"><img alt=""></div>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="section" id="recursos">
+    <div class="wrap">
+      <div class="kicker">Recursos</div>
+      <h2>Crie, publique e acompanhe<span>.</span></h2>
+      <div class="features">
+        <article><svg class="icon" aria-hidden="true"><use href="#layout"/></svg><h3>Cenários e formatos</h3><p>Escolha o cenário e a proporção do corte. Em uma live de jogo, combine tela e câmera no vídeo vertical 9:16.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#cut"/></svg><h3>Editor próprio do LimaSlice</h3><p>Feito do zero para editar cortes. Acerte o ritmo na linha do tempo, confira a prévia e exporte em MP4.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#spark"/></svg><h3>Estilos e efeitos</h3><p>Parta de um corte seco, aplique um estilo de edição e experimente transições como papel rasgado ou zoom com desfoque.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#caption"/></svg><h3>Legendas sincronizadas</h3><p>A legenda acompanha a fala no formato vertical de Shorts, TikTok e Reels.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#frame"/></svg><h3>Reframe inteligente</h3><p>O enquadramento acompanha o rosto de quem fala. Ajuste a câmera por trecho ou divida a tela entre duas pessoas.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#send"/></svg><h3>Publicação nas suas redes</h3><p>Envie o corte pelas APIs oficiais do YouTube, TikTok e Instagram, só nas contas que você autorizar.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg><h3>Agenda de postagens</h3><p>Veja o que já saiu, o que está agendado e o que falta finalizar no celular.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#stats"/></svg><h3>Métricas por conta</h3><p>Conecte várias contas e filtre por canal no LimaSlice. Compare visualizações, curtidas e comentários de cada post conforme os dados da rede.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#pc"/></svg><h3>Uso da placa de vídeo</h3><p>Antes de gerar os cortes, teste a configuração do PC e confira se o modelo local cabe na memória da placa.</p></article>
+      </div>
+      <aside class="proof">
+        <img src="assets/logo.png" width="68" height="68" alt="">
+        <div><h3>Feito e testado nos canais Lima Cuts</h3>
+        <p>Usamos o LimaSlice nos nossos próprios canais, da escolha dos trechos à publicação. Agora estamos abrindo o acesso por convite para outros criadores.</p></div>
+        <a href="mailto:limalaboficial@gmail.com?subject=Quero%20testar%20o%20LimaSlice">Pedir convite <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="privacidade">
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Privacidade</div>
+        <h2>Você decide <br>o que enviar<span>.</span></h2>
+        <p>Seus vídeos e projetos ficam no PC. O LimaSlice não tem servidor para recebê-los. Se escolher uma IA externa, ela recebe os dados necessários à etapa, como trechos da transcrição.</p>
+        <a href="privacy.html">Política de privacidade <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <ul>
+        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Cada conta só é conectada com a sua autorização na tela oficial da rede.</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Você decide o que publicar, onde e quando.</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>O Windows cifra as credenciais no seu computador.</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Você pode desconectar as contas no LimaSlice ou direto na rede social.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="section" id="duvidas">
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Dúvidas</div>
+        <h2>Perguntas <br>frequentes<span>.</span></h2>
+      </div>
+      <div class="questions">
+        <details><summary>Preciso pagar pra usar?</summary>
+        <p>O modo local dispensa a contratação de IA na nuvem. Provedores externos podem cobrar pelo uso. Hoje o acesso ao LimaSlice é por convite, enquanto a ferramenta é validada nos canais
+        Lima Cuts e com os primeiros testadores. Para pedir um convite, escreva para
+        <a href="mailto:limalaboficial@gmail.com">limalaboficial@gmail.com</a>.</p></details>
+      <details><summary>Funciona em qual computador?</summary>
+        <p>É um aplicativo de desktop para Windows. Você pode testar a configuração do seu PC no próprio LimaSlice antes de gerar os cortes.</p></details>
+      <details><summary>Ele posta sozinho nas minhas contas?</summary>
+        <p>Não. O LimaSlice só envia um vídeo para uma conta autorizada quando você manda publicar ou agenda o envio.</p></details>
+      <details><summary>Meus vídeos vão para algum servidor?</summary>
+        <p>Com um arquivo do PC e IA local, você pode criar e exportar o corte sem enviar o vídeo para processamento na nuvem. Ao publicar, a rede escolhida recebe o vídeo.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <img src="assets/logo.png" width="76" height="76" alt="">
+      <h2>Quer cortar com o <em>LimaSlice?</em></h2>
+      <p>O acesso é por convite. Conta pra gente que tipo de vídeo você faz.</p>
+      <a class="btn" href="mailto:limalaboficial@gmail.com?subject=Quero%20testar%20o%20LimaSlice">Pedir acesso por convite <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </section>
 </main>
+<footer>
+  <div class="wrap">
+    <div class="foot-nav"><a class="brand" href="index.html"><img src="assets/logo.png" width="44" height="44" alt="">Lima<span>Slice</span></a>
+      <a href="privacy.html">Política de privacidade</a>
+      <a href="terms.html">Termos de uso</a>
+      <a href="mailto:limalaboficial@gmail.com">limalaboficial@gmail.com</a>
+    </div>
+    <p lang="en"><strong>English summary</strong> LimaSlice is a Windows desktop app for
+      video creators. It uses local AI on your PC to turn long videos into captioned
+      vertical clips. Run models such as Qwen, Llama or Gemma with Ollama, depending on your hardware. You can also use your own authenticated Claude Code, Codex or Antigravity client for
+      selected tasks such as ranking clips or proofreading captions. External providers
+      receive the data needed for those tasks. Review scores, adjust face tracking and captions in the built-in editor, export MP4 files
+      and schedule posts. Only at your request does LimaSlice send
+      clips to your connected YouTube, TikTok and Instagram accounts through each
+      platform's official API. Manage multiple channels in one calendar and filter post metrics by account. There is
+      no LimaSlice server and no data is sent to us. Access is by invitation —
+      contact <a href="mailto:limalaboficial@gmail.com">limalaboficial@gmail.com</a>.
+      See the <a href="privacy.html">Privacy Policy</a> and
+      <a href="terms.html">Terms of Service</a>.</p>
+  </div>
+</footer>
 </body>
 </html>
