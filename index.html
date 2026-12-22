@@ -160,25 +160,25 @@
       </div>
       <div class="tour">
         <div class="steps" role="group" aria-label="Etapas do LimaSlice">
-          <button type="button" data-step="projeto" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">01</span>Importar</button>
-          <button type="button" data-step="cortes" aria-pressed="true" aria-controls="tela"><span aria-hidden="true">02</span>Projetos</button>
+          <button type="button" data-step="projeto" aria-pressed="true" aria-controls="tela"><span aria-hidden="true">01</span>Importar</button>
+          <button type="button" data-step="cortes" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">02</span>Projetos</button>
           <button type="button" data-step="revisar" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">03</span>Revisar</button>
           <button type="button" data-step="editor" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">04</span>Editar</button>
           <button type="button" data-step="postar" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">05</span>Postar</button>
           <button type="button" data-step="agenda" aria-pressed="false" aria-controls="tela"><span aria-hidden="true">06</span>Agendar</button>
         </div>
         <div id="tela" aria-live="polite">
-          <div data-shot="projeto" hidden>
+          <div data-shot="projeto">
             <p>Importe um vídeo ou cole um link e escolha o formato dos cortes.</p>
             <a class="shot" href="assets/projeto.webp">
-              <img width="1440" height="900" loading="lazy" src="assets/projeto.webp" alt="Novo projeto com opções de vídeo, formato e duração dos cortes.">
+              <img width="1440" height="900" src="assets/projeto.webp" alt="Novo projeto com opções de vídeo, formato e duração dos cortes.">
               <span>Ampliar <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
             </a>
           </div>
-          <div data-shot="cortes">
+          <div data-shot="cortes" hidden>
             <p>Projeto pronto: veja os clipes gerados, compare as notas e escolha os melhores.</p>
             <a class="shot" href="assets/cortes.webp">
-              <img width="1440" height="900" src="assets/cortes.webp" alt="Cortes do podcast em ordem de nota, com duração e motivo da seleção.">
+              <img width="1440" height="900" loading="lazy" src="assets/cortes.webp" alt="Cortes do podcast em ordem de nota, com duração e motivo da seleção.">
               <span>Ampliar <svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
             </a>
           </div>
